@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>esconde</title>
+</head>
+<body>
+  <h2>Esconde-esconde (abra o console)</h2>
+  <button id="btWhile">Contar com while</button>
+  <button id="btDoWhile">Contar com do..while</button>
+<script src="esconde.js"></script>
+  <script>
+    function contarWhile() {
+      let n = 20;
+      while (n >= 3) {
+        console.log(n);
+        n--;
+      }
+      console.log("lá vou eu!");
+    }
+
+    function contarDoWhile() {
+      let n = 20;
+      do {
+        console.log(n);
+        n--;
+      } while (n >= 3);
+      console.log("lá vou eu!");
+    }
+
+    document.getElementById('btWhile').onclick = contarWhile;
+    document.getElementById('btDoWhile').onclick = contarDoWhile;
+  </script>
+</body>
+</html>

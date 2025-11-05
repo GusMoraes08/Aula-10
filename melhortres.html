@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melhor de Três - Tech4FM</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #0a89ff;
+    color: white;
+    text-align: center;
+    padding: 30px;
+  }
+  h1 { color: #ffea00; }
+  input {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+  }
+  button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background-color: #ffea00;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #ffd500;
+  }
+  #resultado {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+
+<h1> Melhor de Três - Rádio Tech4FM</h1>
+<p>O locutor pergunta: <strong>"Qual é a capital do Brasil?"</strong></p>
+
+<div id="jogo">
+  <p>Digite a resposta dos ouvintes:</p>
+  <input type="text" id="ouvinte1" placeholder="Ouvinte 1 - Tentativa 1 ou 2"><br>
+  <input type="text" id="ouvinte2" placeholder="Ouvinte 2 - Tentativa 1 ou 2"><br>
+  <input type="text" id="ouvinte3" placeholder="Ouvinte 3 - Tentativa 1 ou 2"><br><br>
+  <button onclick="verificarRespostas()">Responder</button>
+</div>
+
+<div id="resultado"></div>
+
+<script>
+function verificarRespostas() {
+  const respostaCorreta = "brasilia";
+  const ouvinte1 = document.getElementById("ouvinte1").value.toLowerCase();
+  const ouvinte2 = document.getElementById("ouvinte2").value.toLowerCase();
+  const ouvinte3 = document.getElementById("ouvinte3").value.toLowerCase();
+  let vencedor = "";
+
+  if (ouvinte1 === respostaCorreta) {
+    vencedor = "🎉 Ouvinte 1 acertou e ganhou a caneca personalizada!";
+  } else if (ouvinte2 === respostaCorreta) {
+    vencedor = "🎉 Ouvinte 2 acertou e ganhou a caneca personalizada!";
+  } else if (ouvinte3 === respostaCorreta) {
+    vencedor = "🎉 Ouvinte 3 acertou e ganhou a caneca personalizada!";
+  } else {
+    vencedor = "😢 Nenhum ouvinte acertou a resposta.";
+  }
+
+  document.getElementById("resultado").innerText = vencedor;
+}
+</script>
+
+</body>
+</html>
